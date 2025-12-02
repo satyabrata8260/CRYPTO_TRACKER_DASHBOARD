@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crypto Tracker Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Crypto Tracker Dashboard</h1>
+      <div class="header-actions">
+        <input id="search" placeholder="Search coin (bitcoin, ethereum...)" />
+        <select id="perPage">
+          <option value="10">Top 10</option>
+          <option value="20" selected>Top 20</option>
+          <option value="50">Top 50</option>
+        </select>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="controls-row">
+          <label>Auto-update:
+            <select id="updateInterval">
+              <option value="0">Off</option>
+              <option value="10000">10s</option>
+              <option value="15000" selected>15s</option>
+              <option value="30000">30s</option>
+            </select>
+          </label>
+          <label>Currency:
+            <select id="vsCurrency">
+              <option value="usd" selected>USD</option>
+              <option value="eur">EUR</option>
+              <option value="inr">INR</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="coinsGrid" class="grid">
+          <!-- Generated coin cards -->
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="panel">
+          <h2 id="selectedTitle">Select a coin</h2>
+          <div id="selectedMeta" class="meta small">Click a coin card to view 24h chart & details</div>
+          <canvas id="bigChart" height="200"></canvas>
+          <div class="details small" id="selectedDetails"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Tracked Coins</h3>
+          <div id="trackedList" class="small">No tracked coins yet. Click ★ on a card to track.</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Data from CoinGecko · No API key required · Auto-refresh available
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
